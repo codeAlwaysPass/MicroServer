@@ -1,0 +1,23 @@
+# MySQL 环境（Docker 方式启动）
+# 使用方式：docker compose up -d
+# JDBC 地址：127.0.0.1:3306，用户名 root，密码 123
+
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: cloud-demo-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "123"
+      TZ: Asia/Shanghai
+    volumes:
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - cloud_demo_mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  cloud_demo_mysql_data:

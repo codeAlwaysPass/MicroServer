@@ -1,0 +1,42 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: userservice
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/cloud_user?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: cloud
+    password: 123
+    driver-class-name: com.mysql.jdbc.Driver
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+      username: nacos
+      password: nacos
+      discovery:
+        username: nacos
+        password: nacos
+        cluster-name: SH
+  # shardingsphere 分库分表（后续学习再启用）
+  # shardingsphere:
+  #   sharding:
+  #     default-database-strategy:
+  #     tables:
+mybatis:
+  type-aliases-package: cn.itcast.user.pojo
+  configuration:
+    map-underscore-to-camel-case: true
+logging:
+  level:
+    cn.itcast: debug
+  pattern:
+    dateformat: MM-dd HH:mm:ss:SSS
+#eureka:
+#  client:
+#    service-url:  # eureka的地址信息
+#      defaultZone: http://127.0.0.1:10086/eureka
+#  instance:
+#    prefer-ip-address: true
+#    ip-address: 127.0.0.1
+pattern:
+  name: 本地环境local
